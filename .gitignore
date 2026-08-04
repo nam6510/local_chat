@@ -55,3 +55,30 @@ logs/
 .ipynb_checkpoints/
 Thumbs.db            # ไฟล์แคชรูปภาพของ Windows
 .DS_Store            # ไฟล์แคชของ macOS (เผื่อมีคนใช้ Mac มาช่วยเขียนโค้ด)
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Env files
+*.env
+
+# Data / Models (ห้าม commit ไฟล์ใหญ่)
+backend/data/raw_documents/*
+backend/data/processed/*
+backend/data/vector_db/*
+backend/models/llm/*
+backend/models/embeddings/*
+backend/data/raw_documents/.gitkeep
+backend/data/processed/.gitkeep
+backend/data/vector_db/.gitkeep
+backend/models/llm/.gitkeep
+backend/models/embeddings/.gitkeep
+
+# Logs
+backend/logs/*
+backend/logs/.gitkeep
+
+# Wheelhouse (ไฟล์ offline install)
+backend/wheelhouse/

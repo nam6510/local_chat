@@ -1,30 +1,58 @@
 "# local_chat" 
 
+# Local Chat (Offline RAG + MCP)
+
+โปรเจกต์ chatbot แบบ local ทั้งหมด ไม่ต้องต่อเน็ต
+
+## โครงสร้างโปรเจกต์
+- backend/  : FastAPI + LLM + RAG + MCP tools
+- frontend/ : Streamlit/Gradio UI
+- scripts/  : ติดตั้งและรันระบบบน Windows
+
+## เริ่มต้นใช้งาน
+1. รัน scripts\install_deps.bat
+2. วางไฟล์โมเดล .gguf ไว้ที่ backend\models\llm\
+3. รัน scripts\verify_models.bat
+4. รัน scripts\start_system.bat
+
 local_chat/
-├── backend/                 # ------------------ ส่วนประมวลผลหลัก ------------------
-│   ├── data/                # เก็บไฟล์เอกสารและ Vector DB
-│   ├── models/              # เก็บไฟล์ LLM (.gguf) และ Embedding Models
-│   ├── src/                 # โค้ด Backend หลัก
+├── backend/
+│   ├── data/
+│   │   ├── raw_documents/       # ไฟล์ต้นฉบับ (pdf, docx, txt)
+│   │   ├── processed/           # chunk/text ที่แปลงแล้ว
+│   │   └── vector_db/           # chromadb persist directory
+│   ├── models/
+│   │   ├── llm/                 # ไฟล์ .gguf
+│   │   ├── embeddings/
+│   │   └── manifest.json        # checksum + license ของแต่ละโมเดล
+│   ├── src/
 │   │   ├── __init__.py
-│   │   ├── api.py           # สร้าง FastAPI Endpoints
+│   │   ├── api.py
 │   │   ├── config.py
 │   │   ├── llm_engine.py
-│   │   ├── mcp_tools.py
+│   │   ├── mcp/
+│   │   │   ├── __init__.py
+│   │   │   ├── db_tool.py
+│   │   │   └── registry.py      # ลงทะเบียน MCP tools ทั้งหมด
 │   │   └── rag_pipeline.py
-│   ├── .env                 # ตัวแปรระบบฝั่ง Backend (Port ของ API, Path โมเดล)
-│   ├── main_api.py          # Entry Point สำหรับรัน FastAPI (เช่น uvicorn main_api:app)
-│   └── requirements.txt     # Library ฝั่ง Backend (llama-cpp-python, fastapi, chromadb)
+│   ├── logs/
+│   ├── tests/
+│   ├── .env
+│   ├── main_api.py
+│   └── requirements.txt
 │
-├── frontend/                # ------------------ ส่วนแสดงผลและ UI ------------------
-│   ├── assets/              # เก็บไฟล์รูปภาพ, โลโก้, CSS สำหรับตกแต่ง UI
-│   ├── ui/                  
-│   │   └── chat_app.py      # โค้ดหน้าจอหลัก (Streamlit หรือ Gradio)
-│   ├── .env                 # ตัวแปรระบบฝั่ง Frontend (เช่น BACKEND_API_URL=http://localhost:8000)
-│   └── requirements.txt     # Library ฝั่ง Frontend (streamlit, requests)
+├── frontend/
+│   ├── assets/
+│   ├── ui/
+│   │   └── chat_app.py
+│   ├── .env
+│   └── requirements.txt
 │
-├── scripts/                 # ---------- สคริปต์จัดการรวบยอดสำหรับ Windows ----------
-│   ├── install_deps.bat     # สคริปต์ติดตั้ง Library ให้ทั้ง 2 ส่วน
-│   └── start_system.bat     # สคริปต์สำหรับกดรันทั้ง Backend และ Frontend พร้อมกัน
+├── scripts/
+│   ├── install_deps.bat
+│   ├── start_system.bat
+│   ├── check_health.bat         # เช็ค port/process ก่อนรัน (กันชนกันเวลา restart)
+│   └── verify_models.bat        # เช็ค checksum โมเดลก่อนใช้งานจริง
 │
-├── .gitignore               # อิกนอร์ไฟล์รวมของทั้งโปรเจกต์
-└── README.md                # คู่มือภาพรวม
+├── .gitignore                   # อย่าลืม data/, models/, venv/, *.env
+└── README.md
